@@ -2,5 +2,51 @@
 title: "Quarto 1"
 author: Collin Gates
 format: html
+execute: 
+  echo: false
 ---
 
+
+```{r}
+suppressPackageStartupMessages(library(tidyverse))
+library(palmerpenguins)
+```
+
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+library(ggthemes) # For extra color scales and themes
+
+# Clean data and create the plot
+penguins %>%
+  filter(!is.na(sex)) %>% # Remove rows with missing sex data for a cleaner look
+  ggplot(aes(x = flipper_length_mm, y = body_mass_g)) +
+  
+  # Add a smooth trend line for each species
+  geom_smooth(aes(color = species), method = "lm", se = FALSE, size = 1, alpha = 0.5) +
+  
+  # Add the points with size based on bill length
+  geom_point(aes(color = species, shape = species), size = 3, alpha = 0.7) +
+  
+  # Customizing colors and labels
+  scale_color_manual(values = c("Adelie" = "#FF8C00", "Chinstrap" = "#9932CC", "Gentoo" = "#057076")) +
+  labs(
+    title = "Penguin Size Measurements",
+    subtitle = "Flipper length vs. Body mass for Adelie, Chinstrap, and Gentoo Penguins",
+    x = "Flipper Length (mm)",
+    y = "Body Mass (g)",
+    color = "Species",
+    shape = "Species",
+    caption = "Source: Palmer Station LTER | Illustration by @allison_horst"
+  ) +
+  
+  # Aesthetic refinements
+  theme_minimal(base_family = "sans") +
+  theme(
+    legend.position = "top",
+    plot.title = element_text(face = "bold", size = 16),
+    panel.grid.minor = element_blank(),
+    plot.background = element_rect(fill = "white", color = NA)
+  )
+```
